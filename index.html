@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__container">
+        <div class="header__info">
+          <p class="header__name">Север / Прогулка</p>
+          <p class="header__coordinates">Координаты</p>
+        </div>
+        <div class="header__btns">
+          <button class="btn btn-active">Избранные</button>
+          <button class="btn">Мой план</button>
+        </div>
+      </div>
+    </header>
+    <main class="main">
+      <div class="section">
+        <section class="hero">
+          <div>
+            <div class="hero__content">
+              <p class="hero__label">ПОГОДНОЕ ОКНО / ГОРОД</p>
+              <div class="hero__title-width">
+                <h1 class="hero__title">
+                  Выберите время,<br />
+                  когда город зовёт гулять
+                </h1>
+              </div>
+              <p class="hero__destriction">
+                Сравните температуру, осадки и ветер — затем сохраните прогулку
+                в браузере.
+              </p>
+              <div class="hero__input-block">
+                <input
+                  class="hero__input"
+                  type="text"
+                  placeholder="Город, регион или страна" value="London"
+                />
+                <img
+                  class="hero__input-search"
+                  src="./img/search_icon.png"
+                  alt=""
+                />
+              </div>
+              <button class="btn btn__result">Получить</button>
+
+              <p class="hero__hint">Поиск начнётся через 400 мс после ввода</p>
+              <div class="hero__cities">
+                <button class="btn btn-active">САНКТ-ПЕТЕРБУРГ</button>
+                <button class="btn">КАЗАНЬ</button>
+                <button class="btn">ЯРОСЛАВЛ</button>
+              </div>
+              <div class="hero__note">
+                <p class="hero__note-label">LOCAL / 01</p>
+                <p class="hero__note-text">
+                  Данные планов остаются в этом браузере.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="hero__logo"></div>
+        </section>
+        <section class="steps">
+          <div class="steps__item">
+            <div class="steps__header">
+              <div class="steps__number">
+                <p>01</p>
+              </div>
+              <p class="steps__title">НАЙДИТЕ ГОРОД</p>
+            </div>
+            <p class="steps__description">Уточните регион при необходимости</p>
+          </div>
+          <div class="steps__item">
+            <div class="steps__header">
+              <div class="steps__number">
+                <p>02</p>
+              </div>
+              <p class="steps__title">СРАВНИТЕ ДНИ</p>
+            </div>
+            <p class="steps__description">Температура, дождь и ветер</p>
+          </div>
+          <div class="steps__item">
+            <div class="steps__header">
+              <div class="steps__number steps__number-orange">
+                <p>03</p>
+              </div>
+              <p class="steps__title">СОХРАНИТЕ ОКНО</p>
+            </div>
+            <p class="steps__description">Дата, время, длительность, заметка</p>
+          </div>
+        </section>
+        <section class="forecast-empty">
+          <div class="forecast-empty__content">
+            <!-- <img
+              class="forecast-empty__image"
+              src="./img/Initial empty pin.png"
+              alt=""
+            />
+            <p class="forecast-empty__title">Сначала выберите город</p>
+            <p class="forecast-empty__description">
+              Здесь появится прогноз на пять дней — без вымышленных данных.
+            </p> -->
+            <!-- <div class="weather__card">
+              <p class="weather__date">Дата</p>
+              <p class="weather__temperature">Температура</p>
+              <p class="weather__cloudiness">Облачность</p>
+              <div class="weather__details">
+              <p class="weather__rain">Дождь</p>
+              <p class="weather__wind">Ветер</p>
+              </div>
+            </div> -->
+          </div>
+        </section>
+        <div class="hero__image">
+          <img class="hero__img" src="" alt="" />
+        </div>
+      </div>
+    </main>
+
+    <!-- <input class="input" type="text" value="London" /> -->
+    <!-- <button class="btn__result">Получить</button> -->
+    <!-- <div>
+      <p class="result"></p>
+      <p class="result2"></p>
+    </div> -->
+
+    <script src="./selectors.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
