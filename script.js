@@ -1,18 +1,26 @@
-let key = "1d62f1bfa2ddba6d707a82d12f34e0f54";
+let key = "1d62f1bfa2ddba6d707a82d12f34e0f5";
 
 btn.addEventListener("click", async () => {
   weatherResultBlock.innerHTML = "";
   try {
-    let { lat, lon } = await urlTest();
+    let { lat, lon } = await urlSity();
     urlTest2(lat, lon);
     weatherUrl();
+    getSity();
+    getWeather();
   } catch {
     console.log("ERROR");
   }
 });
 
-async function urlTest() {
-  let geoUrl = `http://api.openweathermap.org/geo/1.0/direct?q=${heroInput.value}&limit=1&appid=${key}`;
+async function urlSity() {
+  // let geoUrl = `http://api.openweathermap.org/geo/1.0/direct?q=${heroInput.value}&limit=1&appid=${key}`;
+
+  let geoUrl = await axios.get(
+    `http://api.openweathermap.org/geo/1.0/direct?q=${heroInput.value}&limit=1&appid=1d62f1bfa2ddba6d707a82d12f34e0f5`,
+  );
+
+  console.log(geoUrl)
 
   try {
     let response = await fetch(geoUrl);
@@ -74,30 +82,3 @@ async function weatherUrl() {
 
   console.log(newWeather);
 }
-
-const btnTest = document.querySelector(".btn__test");
-
-btnTest.addEventListener("click", async () => {
-  // const params = {
-  //   latitude: 52.52,
-  //   longitude: 13.41,
-  //   hourly: "temperature_2m",
-  // };
-
-  // let link = await axios.get(
-  //   "https://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=1&language=ru&format=json",
-  // );
-
-  let obj = {
-    name: "Berlin",
-    count: 1,
-    language: "ru",
-    format: "json",
-  };
-
-  let url = `https://geocoding-api.open-meteo.com/v1/search`;
-
-  let result = await axios.get(url, { params: obj });
-
-  console.log(result);
-});
