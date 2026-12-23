@@ -6,8 +6,6 @@ btn.addEventListener("click", async () => {
     let { lat, lon } = await urlSity();
     urlTest2(lat, lon);
     weatherUrl();
-    getSity();
-    getWeather();
   } catch {
     console.log("ERROR");
   }
@@ -16,11 +14,17 @@ btn.addEventListener("click", async () => {
 async function urlSity() {
   // let geoUrl = `http://api.openweathermap.org/geo/1.0/direct?q=${heroInput.value}&limit=1&appid=${key}`;
 
-  let geoUrl = await axios.get(
-    `http://api.openweathermap.org/geo/1.0/direct?q=${heroInput.value}&limit=1&appid=1d62f1bfa2ddba6d707a82d12f34e0f5`,
-  );
+  let paramsCity = {
+    name: heroInput.value,
+    count: 1,
+    keys: key,
+  };
 
-  console.log(geoUrl)
+  let cityUrl = `http://api.openweathermap.org/geo/1.0/direct`;
+
+  let geoUrl = await axios.get(cityUrl, {params: paramsCity});
+
+  console.log(cityUrl);
 
   try {
     let response = await fetch(geoUrl);
