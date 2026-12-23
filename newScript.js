@@ -9,7 +9,7 @@ btn.addEventListener("click", async () => {
 
 async function getWeather() {
   let paramsCity = {
-    name: heroInput.value,
+    n2ame: heroInput.value,
     count: 1,
     language: "ru",
     format: "json",
@@ -17,26 +17,29 @@ async function getWeather() {
 
   let urlCity = `https://geocoding-api.open-meteo.com/v1/search`;
 
-  let city = await axios.get(urlCity, { params: paramsCity });
-
-  let { name, latitude, longitude } = city.data.results[0];
-
-
-  let paramsWeather = {
-    latitude: latitude,
-    longitude: longitude,
-    daily: ["temperature_2m_max", "temperature_2m_min", "wind_speed_10m_max"],
-    timezone: "auto",
-  };
-
-  let weather = await axios.get("https://api.open-meteo.com/v1/forecast", {
-    params: paramsWeather,
-  });
-
-  const html = `
+  try {
+    let city = await axios.get(urlCity, { params: paramsCity });
+    let { name, latitude, longitude } = city.data.results[0];
+    let paramsWeather = {
+      latitude: latitude,
+      longitude: longitude,
+      daily: ["temperature_2m_max", "temperature_2m_min", "wind_speed_10m_max"],
+      timezone: "auto",
+    };
+    let weather = await axios.get("https://api.open-meteo.com/v1/forecast", {
+      params: paramsWeather,
+    });
+    for (let i = 0; i < weather.data.daily.temperature_2m_max.length; i++) {
+      console.log(
+        weather.data.daily.time[i].split("-").reverse().join("."),
+        // weather.data.daily.temperature_2m_max[i],
+        // weather.data.daily.temperature_2m_min[i],
+      );
+      let date = weather.data.daily.time[i].split("-").reverse().join(".");
+      const html = `
               <div class="weather__card">
-              <p class="weather__date">Дата:  </p>
-              <p class="weather__temperature">Температура: </p>
+              <p class="weather__date">Дата: ${date} </p>
+              <p class="weather__temperature">Температура: ${weather.data.daily.temperature_2m_min[i]}  </p>
               <p class="weather__cloudiness">Облачность:  </p>
               <div class="weather__details">
               <p class="weather__rain">Дождь</p>
@@ -44,17 +47,21 @@ async function getWeather() {
               </div>
             </div>
   `;
-  weatherResultBlock.insertAdjacentHTML("beforeend", html);
-
-
-  for (let date of weather.data.daily.temperature_2m_max){
-    
-    // dateRender.innerHTML = date
-    console.log(date)
+      weatherResultBlock.insertAdjacentHTML("beforeend", html);
+    }
+    console.log(weather.data.daily);
+  } catch (error) {
+    console.log(error.message);
   }
-    console.log(
-      weather.data.daily.temperature_2m_max[0],
-      weather.data.daily.temperature_2m_min,
-      weather.data.daily.wind_speed_10m_max,
-    );
+
+  // for (let date of weather.data.daily.temperature_2m_max){
+
+  //   // dateRender.innerHTML = date
+  //   // console.log(date)
+  // }
+  // console.log(
+  //   weather.data.daily.temperature_2m_max[0],
+  //   weather.data.daily.temperature_2m_min,
+  //   weather.data.daily.wind_speed_10m_max,
+  // );
 }
