@@ -40,9 +40,7 @@ async function getWeather() {
               <div class="weather__card">
               <p class="weather__date">Дата: ${date} </p>
               <p class="weather__temperature">Температура: ${weather.data.daily.temperature_2m_min[i]}  </p>
-              <p class="weather__cloudiness">Облачность:  </p>
               <div class="weather__details">
-              <p class="weather__rain">Дождь</p>
               <p class="weather__wind">Ветер:  </p>
               </div>
             </div>
@@ -54,14 +52,4 @@ async function getWeather() {
     console.log(error.message);
   }
 
-  // for (let date of weather.data.daily.temperature_2m_max){
-
-  //   // dateRender.innerHTML = date
-  //   // console.log(date)
-  // }
-  // console.log(
-  //   weather.data.daily.temperature_2m_max[0],
-  //   weather.data.daily.temperature_2m_min,
-  //   weather.data.daily.wind_speed_10m_max,
-  // );
 }

@@ -4,7 +4,8 @@ btn.addEventListener("click", async () => {
   weatherResultBlock.innerHTML = "";
   try {
     let { lat, lon } = await getCords();
-    // urlTest2(lat, lon);
+    urlTest2(lat, lon);
+    
   } catch {
     console.log("ERROR");
   }
@@ -30,14 +31,33 @@ async function getCords() {
 }
 
 async function urlTest2(lat, lon) {
-  let forecastUrl = `http://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${key}&units=metric&lang=ru`;
+  let forecastParam = {
+    lat: lat,
+    lon: lon,
+    appid: key,
+    units: 'metric',
+    lang: 'ru',
+  }
+  let forecastLink = `http://api.openweathermap.org/data/2.5/forecast`;
 
-  let forecastResponse = await fetch(forecastUrl);
-  let forecastData = await forecastResponse.json();
-  let {
-    main: { feels_like, temp },
-    wind: { speed },
-  } = forecastData.list[0];
+  let forecast = await axios.get(forecastLink, {params: forecastParam})
+
+
+  for(let i = 0; i < forecast.data.list.length; i++){
+    let weatherResult = {
+      data: forecast.data.list[i].dt_txt,
+      temp: forecast.data.list[i].main.temp_max,
+      wind: forecast.data.list[i].wind.speed,
+    }
+  console.log(weatherResult);
+  }
+
+  // let forecastResponse = await fetch(forecastUrl);
+  // let forecastData = await forecastResponse.json();
+  // let {
+  //   main: { feels_like, temp },
+  //   wind: { speed },
+  // } = forecastData.list[0];
 
   // console.log(forecastData.list[0]);
 
